@@ -95,13 +95,16 @@ def train(net, batches, arm, steps):
         loss.backward()
         norm = torch.nn.utils.clip_grad_norm_(params, 1.0, error_if_nonfinite=True)
         opt.step()
-        row = dict(
-            step=step, ce=ce.item(), alignment=alignment.item(), norm=norm.item()
-        )
+        row = {
+            "step": step,
+            "ce": ce.item(),
+            "alignment": alignment.item(),
+            "norm": norm.item(),
+        }
         history.append(row)
         if step == 1 or step % 32 == 0:
             print(arm, row, flush=True)
-    return dict(arm=arm, heads=heads.tolist(), history=history)
+    return {"arm": arm, "heads": heads.tolist(), "history": history}
 
 
 def run(chat: Path, data: Path, arm: str, output: Path | None):
@@ -143,7 +146,7 @@ def main():
     args = parser.parse_args()
     try:
         run(args.chat, args.data, args.arm, args.output)
-    except (ValueError, KeyError, OSError) as exc:
+    except (ValueError, TypeError, KeyError, OSError) as exc:
         parser.error(str(exc))
 
 

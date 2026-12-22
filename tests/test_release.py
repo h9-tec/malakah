@@ -50,7 +50,7 @@ def test_eval_never_prompts_with_the_label(tmp_path, monkeypatch):
     def generate(tok, net, prompts, limit):
         seen.extend(prompts)
         assert limit == 16
-        return [dict(text="", tokens=0, stopped=True)]
+        return [{"text": "", "tokens": 0, "stopped": True}]
 
     def template(messages, **kwargs):
         assert messages == [{"role": "user", "content": "أين؟"}]
@@ -84,6 +84,6 @@ def test_greedy_suffix_and_eos(tmp_path):
         model.get_input_embeddings().weight.zero_()
     # Every score ties at zero. Greedy decoding returns token 0, which is EOS.
     assert cli.generate(loaded, model, ["أين؟", "أين المسجد؟"], 2) == [
-        dict(text="", stopped=True, tokens=0),
-        dict(text="", stopped=True, tokens=0),
+        {"text": "", "stopped": True, "tokens": 0},
+        {"text": "", "stopped": True, "tokens": 0},
     ]

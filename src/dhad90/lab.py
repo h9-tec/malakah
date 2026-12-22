@@ -117,7 +117,7 @@ def collate(rows: list[Row]) -> dict[str, torch.Tensor]:
         inputs[i, : len(ids)] = torch.tensor(ids)
         mask[i, : len(ids)] = 1
         labels[i, cut : len(ids)] = inputs[i, cut : len(ids)]
-    return dict(input_ids=inputs, attention_mask=mask, labels=labels)
+    return {"input_ids": inputs, "attention_mask": mask, "labels": labels}
 
 
 def optimize(
@@ -137,7 +137,13 @@ def optimize(
         torch.nn.utils.clip_grad_norm_(model.parameters(), 1.0, error_if_nonfinite=True)
         optimizer.step()
         losses.append(loss.item())
-    return dict(steps=steps, lr=lr, rows=len(rows), targets=targets, loss=losses)
+    return {
+        "steps": steps,
+        "lr": lr,
+        "rows": len(rows),
+        "targets": targets,
+        "loss": losses,
+    }
 
 
 def read_lines(path: Path) -> tuple[list[str], str]:
@@ -170,22 +176,26 @@ def build(
         lines, sft_digest = read_lines(instructions)
         for i, line in enumerate(lines, 1):
             row = json.loads(line)
-            if not isinstance(row, dict) or not isinstance(row.get("answer"), str):
+            if not isinstance(row, dict):
+                raise TypeError(f"Expected an object in instruction {i}")
+            if row.get("answer") is None:
                 raise ValueError(f"Expected a text answer in instruction {i}")
+            if not isinstance(row["answer"], str):
+                raise TypeError(f"Expected a text answer in instruction {i}")
             supervised.append(example(tok, row["question"], row["answer"]))
 
     rng = random.Random(seed)
     torch.random.default_generator.manual_seed(seed)
     with torch.device("cpu"):
         model = new_model(len(tok))
-        report = dict(
-            seed=seed,
-            batch_size=BATCH_SIZE,
-            parameters=sum(p.numel() for p in model.parameters()),
-            vocab_size=len(tok),
-            corpus_sha256=digest,
-            pretrain=optimize(model, pretrain, rng, pretrain_steps, 0.002),
-        )
+        report = {
+            "seed": seed,
+            "batch_size": BATCH_SIZE,
+            "parameters": sum(p.numel() for p in model.parameters()),
+            "vocab_size": len(tok),
+            "corpus_sha256": digest,
+            "pretrain": optimize(model, pretrain, rng, pretrain_steps, 0.002),
+        }
         if supervised:
             report["instructions_sha256"] = sft_digest
             report["sft"] = optimize(model, supervised, rng, sft_steps, 0.001)
@@ -213,7 +223,7 @@ def main() -> None:
     torch.set_num_threads(2)
     try:
         report = build(**vars(args))
-    except (OSError, ValueError, KeyError) as exc:
+    except (OSError, ValueError, TypeError, KeyError) as exc:
         parser.error(str(exc))
     print(f"Saved {report['parameters']:,} parameters to {args.output}")
     for stage in ("pretrain", "sft"):

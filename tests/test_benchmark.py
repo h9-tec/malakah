@@ -18,9 +18,23 @@ class EvaluationTest(unittest.TestCase):
     def setUp(self):
         self.items = read_rows(DATA / "fresh.jsonl")[:8]
         self.replies = [
-            dict(id=q["id"], text=q["answer"], stopped=True, tokens=2)
+            {"id": q["id"], "text": q["answer"], "stopped": True, "tokens": 2}
             for q in self.items
         ]
+
+    def test_missing_or_mistyped_ids_report_the_line(self):
+        with TemporaryDirectory() as tmp:
+            path = Path(tmp) / "rows.jsonl"
+            for row, error in [
+                ({}, ValueError),
+                ({"id": None}, ValueError),
+                ({"id": 7}, TypeError),
+                ([], TypeError),
+            ]:
+                with self.subTest(row=row):
+                    path.write_text('{"id":"ok"}\n' + json.dumps(row), encoding="utf-8")
+                    with self.assertRaisesRegex(error, "line 2"):
+                        read_rows(path)
 
     def test_normalization_and_stop(self):
         self.replies[0]["text"] = " مَسقط. "

@@ -24,8 +24,12 @@ def read_rows(path: Path) -> list[dict]:
     with path.open(encoding="utf-8") as stream:
         for line_number, line in enumerate(stream, 1):
             row = json.loads(line)
-            if not isinstance(row, dict) or not isinstance(row.get("id"), str):
+            if not isinstance(row, dict):
+                raise TypeError(f"Expected an object at {path} line {line_number}")
+            if row.get("id") is None:
                 raise ValueError(f"Missing ID at {path} line {line_number}")
+            if not isinstance(row["id"], str):
+                raise TypeError(f"Expected a text ID at {path} line {line_number}")
             rows.append(row)
     return rows
 
@@ -68,7 +72,7 @@ def summarize(items: list[dict], outputs: list[dict]) -> dict[str, int]:
             raise ValueError(f"Expected distinct Arabic words in {group}")
         correct = {}
         for cell, q in rows.items():
-            order, swap, subject = cell
+            _order, swap, subject = cell
             owner = subject ^ swap
             if (q["answer"], q["other"]) != (values[owner], values[1 - owner]):
                 raise ValueError(f"Inconsistent answer in {q['id']}")

@@ -87,11 +87,22 @@ def test_build_and_reload(tmp_path: Path):
         torch.set_num_threads(threads)
 
 
-def test_null_answer_cannot_turn_a_prompt_into_a_pretraining_document(tmp_path):
+@pytest.mark.parametrize(
+    ("row", "error", "message"),
+    [
+        ({"question": "أين؟", "answer": None}, ValueError, "text answer"),
+        ({"question": "أين؟"}, ValueError, "text answer"),
+        ({"question": "أين؟", "answer": 7}, TypeError, "text answer"),
+        ([], TypeError, "object"),
+    ],
+)
+def test_invalid_instruction_cannot_become_a_pretraining_document(
+    tmp_path, row, error, message
+):
     corpus = tmp_path / "text.txt"
     instructions = tmp_path / "examples.jsonl"
     corpus.write_text("بحر واسع.", encoding="utf-8")
-    instructions.write_text('{"question": "أين؟", "answer": null}', encoding="utf-8")
-    with pytest.raises(ValueError, match="text answer"):
+    instructions.write_text(json.dumps(row), encoding="utf-8")
+    with pytest.raises(error, match=message):
         lab.build(tmp_path / "tiny", corpus, instructions, 731, 1, 1)
     assert not (tmp_path / "tiny").exists()

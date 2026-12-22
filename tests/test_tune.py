@@ -9,7 +9,11 @@ lab = pytest.importorskip("dhad90.lab")
 
 
 def test_span_and_ambiguity():
-    row = dict(id="test", question="يسكن أمين في مسقط. أين يسكن أمين؟", answer="مسقط")
+    row = {
+        "id": "test",
+        "question": "يسكن أمين في مسقط. أين يسكن أمين؟",
+        "answer": "مسقط",
+    }
     tok = lab.train_tokenizer([row["question"]])
     ids, cut, start = tune.encode(tok, row)
     assert tok.decode(ids[start : start + len(ids) - cut - 1]) == " مسقط"

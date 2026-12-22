@@ -15,7 +15,7 @@ def load(folder: Path):
     from transformers import AutoModelForCausalLM, AutoTokenizer
 
     torch.set_num_threads(3)
-    common = dict(local_files_only=True, trust_remote_code=False)
+    common = {"local_files_only": True, "trust_remote_code": False}
     tok = AutoTokenizer.from_pretrained(folder, padding_side="left", **common)
     net = AutoModelForCausalLM.from_pretrained(
         folder, dtype=torch.float32, use_safetensors=True, **common
@@ -76,7 +76,7 @@ def generate(tok, net, prompts: list[str], limit: int) -> list[dict]:
         text = tok.decode(
             tokens, skip_special_tokens=False, clean_up_tokenization_spaces=False
         )
-        rows.append(dict(text=text, stopped=stopped, tokens=len(tokens)))
+        rows.append({"text": text, "stopped": stopped, "tokens": len(tokens)})
     return rows
 
 
@@ -130,7 +130,7 @@ def main():
             print(generate(tok, net, [prompt], args.max_new_tokens)[0]["text"])
     except ImportError as exc:
         parser.error(f"Install the lab dependencies with pip install '.[lab]'. {exc}")
-    except (ValueError, OSError) as exc:
+    except (ValueError, TypeError, OSError) as exc:
         parser.error(str(exc))
 
 
