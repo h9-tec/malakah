@@ -15,7 +15,19 @@ Suggested attribution
 Dhad 90M by h9-tec, https://github.com/h9-tec/malakah, CC BY 4.0.
 Please indicate any changes when adapting these materials.
 
-Model weights, learned tokenizer files and third-party source material are
-excluded from these grants. Source-specific notes are in docs/data.md.
+Model weights and learned tokenizer files are published separately on Hugging
+Face and are outside the two grants above. The classroom model and its
+tokenizer are provided under the Apache License 2.0. The four Dhad 90M
+checkpoints and their learned tokenizer are provided under Creative Commons
+Attribution-NonCommercial 4.0 International (CC BY-NC 4.0), for research and
+teaching.
+https://creativecommons.org/licenses/by-nc/4.0/
+
+Third-party source material is excluded from every grant here and keeps its
+own terms. Source-specific notes are in docs/data.md.
 Recorded predictions are experimental evidence. No assertion of exclusive
 rights is made over model outputs, facts, individual words or names.
+
+The figures are set in Amiri by Khaled Hosny and Alegreya Sans by Juan Pablo
+del Peral for Huerta Tipográfica. Both typefaces are available under the SIL
+Open Font License 1.1.

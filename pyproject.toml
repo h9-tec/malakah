@@ -22,6 +22,7 @@ dhad90-score = "dhad90.benchmark:main"
 
 [project.urls]
 Source = "https://github.com/h9-tec/malakah"
+Models = "https://huggingface.co/collections/HeshamHaroon/malakah-dhad-90m-6b2a6ada5e9fcb5fd8b2b1ce"
 Issues = "https://github.com/h9-tec/malakah/issues"
 
 [tool.setuptools.packages.find]

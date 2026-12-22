@@ -2,7 +2,7 @@
 
 Start with the [Arabic scenarios](../data/README.md) and the [classroom corpus](../examples/corpus.txt). You can run the classroom exercises without downloading a third-party corpus. The original educational examples are available under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). See [NOTICE](../NOTICE) for credit and scope.
 
-The historical experiments used additional material. [`sources.json`](../data/sources.json) records the source links, file hashes, mixtures and known gaps. The third-party text, token shards and teacher drafts stay with their respective sources. Each source keeps its own terms. The repository’s software and teaching licenses exclude the learned tokenizer and model weights.
+The historical experiments used additional material. [`sources.json`](../data/sources.json) records the source links, file hashes, mixtures and known gaps. The third-party text, token shards and teacher drafts stay with their respective sources. Each source keeps its own terms. The repository’s software and teaching licenses exclude the learned tokenizer and model weights, which are published separately on Hugging Face under [their own terms](models.md).
 
 ## Follow the training sequence
 
@@ -25,6 +25,8 @@ After filtering and deduplication, the pool held 3,390,523,663 tokens. The packe
 | `hq50` | 11,624,536 | One further Arabic FineWeb2-HQ file |
 | `prose` | 7,774,657 | Filtered HPLT pages and selected Open Arabic Books chapters |
 | **Total** | **3,000,041,472** | |
+
+![What Base D read: 3,000,041,472 tokens in six packs, with the license label each source shows. Shamela and Tashkeel, inside legacy_ar, have unresolved rights.](../assets/data-sources.svg)
 
 The composite packs retained totals at the pack level. An exact final share for each book, website or component dataset cannot be recovered from these counts. The ledger preserves available input hashes even where the upstream revision is missing. The historical replay is incomplete.
 

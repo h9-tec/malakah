@@ -6,55 +6,45 @@
 
 The [classroom lab](build.md) builds an independent 246,240-parameter model entirely from the published examples. The [archived evaluation](experiments.md) lets anyone check the research results without a model download.
 
-For a ready-made exercise, [download the classroom checkpoint and checksum](https://github.com/h9-tec/malakah/releases/tag/v0.1.0). Its ZIP has SHA-256 `4e659a6b9249c1ff2e5cbd0e9cb99ef6a938d8d9502fa57ce8619d5b99dbc6b4`. Rebuilding the lab twice on our CPU gave identical tokenizer and weight files. The tiny model scored 0/256 on each panel.
+For a ready-made exercise, download the [classroom checkpoint](https://huggingface.co/HeshamHaroon/dhad-classroom) from Hugging Face. Its `model.safetensors` has SHA-256 `5ba9c87aab6c000672248cf52badbef8fcd8aa2d15db5423bd3df92a6efae97b`. It uses Apache 2.0. Rebuilding the lab twice on our CPU gave identical tokenizer and weight files. The tiny model scored 0/256 on each panel.
 
-The four **90M** archives below are reserved for review. Public download is pending. [The data guide](data.md) explains the conflicting Shamela terms, the missing revisions and the inherited teacher examples. There is no separate license grant here for research weights or fitted tokenizers. Training on public text carries risks of memorization and disclosure. The checks below cover file identity and experiment reproduction. They do not establish permission to distribute or rule out memorization.
+The four **90M** checkpoints below are public on Hugging Face, in [one collection](https://huggingface.co/collections/HeshamHaroon/malakah-dhad-90m-6b2a6ada5e9fcb5fd8b2b1ce). The weights and the fitted tokenizer use [CC BY-NC 4.0](https://creativecommons.org/licenses/by-nc/4.0/), for research and teaching. [The data guide](data.md) explains the conflicting Shamela terms, the missing revisions and the inherited teacher examples. Those questions stay open, and each source keeps its own terms. Training on public text carries risks of memorization and disclosure. The checks below cover file identity and experiment reproduction. They do not rule out memorization.
 
-| Archive | Starting point | Task | Storage |
+| Repository | Starting point | Task | Storage |
 |---|---|---|---|
-| `dhad-90m-base.zip` | Random weights | Predict the next token, historical run D at step 45,777 | BF16 |
-| `dhad-90m-chat.zip` | Base | Answer prompts after four epochs of supervised tuning | BF16 |
-| `dhad-90m-ce.zip` | Chat | Answer one-attribute questions with standard cross-entropy | FP32 |
-| `dhad-90m-align.zip` | Chat | Same questions with an additional attention loss | FP32 |
+| [dhad-90m-base](https://huggingface.co/HeshamHaroon/dhad-90m-base) | Random weights | Predict the next token, historical run D at step 45,777 | BF16 |
+| [dhad-90m-chat](https://huggingface.co/HeshamHaroon/dhad-90m-chat) | Base | Answer prompts after four epochs of supervised tuning | BF16 |
+| [dhad-90m-ce](https://huggingface.co/HeshamHaroon/dhad-90m-ce) | Chat | Answer one-attribute questions with standard cross-entropy | FP32 |
+| [dhad-90m-align](https://huggingface.co/HeshamHaroon/dhad-90m-align) | Chat | Same questions with an additional attention loss | FP32 |
 
-Each archive holds a **complete** [89,234,496-parameter decoder](architecture.md), its configuration and the same 32K tokenizer. CE and Align each replace 28 query and key tensors in a full-precision copy of Chat. Both are standalone models. Neither passed our criteria for moving to a second attribute. The original base remains the reference.
+Each repository holds a **complete** [89,234,496-parameter decoder](architecture.md), its configuration and the same 32K tokenizer. CE and Align each replace 28 query and key tensors in a full-precision copy of Chat. Both are standalone models. Neither passed our criteria for moving to a second attribute. The original base remains the reference.
 
-[Archive sizes and SHA-256 digests](../configs/checkpoints.json) identify the exact files. The tokenizer JSON has SHA-256 `30e90eaf3ddd7d03a7471ea26449ecb7c0233df0036ec45b8f17f6669bd34e6e`. Changing the tokenizer changes which embedding each input selects.
+[SHA-256 digests](../configs/checkpoints.json) identify the exact files. The `model_sha256` field of each entry is the digest of `model.safetensors` in the matching repository. The archive fields describe ZIP packages built from the same folders. The tokenizer JSON has SHA-256 `30e90eaf3ddd7d03a7471ea26449ecb7c0233df0036ec45b8f17f6669bd34e6e`. Changing the tokenizer changes which embedding each input selects.
 
-## Verify a local copy
+## Verify a download
 
-These instructions apply if you have an archive. Place it in the repository root and use a fresh extraction directory. The example checks one ZIP against the version-controlled manifest. Change `name` for the other variants.
+The `hf` command comes with `huggingface_hub`. Download one checkpoint into `build/` and compare its weights with the version-controlled digest. Change `name` for the other variants.
 
 ```bash
-python - <<'PY'
+python -m pip install -U huggingface_hub
+hf download HeshamHaroon/dhad-90m-chat --local-dir build/dhad-90m-chat
+python - <<'EOF'
 from pathlib import Path
-import hashlib, json, zipfile
+import hashlib, json
 
 name = "dhad-90m-chat"
-archive = Path(name + ".zip")
 index = json.loads(Path("configs/checkpoints.json").read_text())
-expected = index[archive.name]
+expected = index[name + ".zip"]["model_sha256"]
 
-def sha(path):
-    digest = hashlib.sha256()
-    with path.open("rb") as f:
-        for chunk in iter(lambda: f.read(1024 * 1024), b""):
-            digest.update(chunk)
-    return digest.hexdigest()
-
-if sha(archive) != expected["archive_sha256"]:
-    raise SystemExit("Archive checksum differs")
-target = Path("build") / name
-target.mkdir(parents=True, exist_ok=False)
-with zipfile.ZipFile(archive) as z:
-    z.extractall(target.parent)
-if sha(target / "model.safetensors") != expected["model_sha256"]:
+digest = hashlib.sha256()
+with (Path("build") / name / "model.safetensors").open("rb") as f:
+    for chunk in iter(lambda: f.read(1024 * 1024), b""):
+        digest.update(chunk)
+if digest.hexdigest() != expected:
     raise SystemExit("Weights checksum differs")
-print(target)
-PY
+print("Weights match", name)
+EOF
 ```
-
-If all four ZIPs and `SHA256SUMS` are together, `sha256sum -c SHA256SUMS` checks the whole set on Linux. Each ZIP also contains a per-file `manifest.json`.
 
 ## Generate locally
 

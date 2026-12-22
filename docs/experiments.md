@@ -26,6 +26,8 @@ The first four rows of scenario `n03` show what happens when either the question
 | الجري | التنس | أنس | الجري | كرة | الجري |
 | الجري | التنس | سمير | التنس | سمير | التنس |
 
+![One situation, eight questions: the sports passage as written, with the sports exchanged, with the people in reverse order and with both changes, each asked about Anas and about Samir.](../assets/eight-questions.svg)
+
 Reverse the order of the two people and repeat those four questions. CE passed all eight, while the parent missed all eight. An answer rule that always picks the first sport can score 4/8. This is why we count a scenario as solved only at **8/8**.
 
 ### A failure with the same structure
@@ -71,6 +73,8 @@ The fresh panel uses independently written Arabic situations. The matched panel 
 | Matched | CE | **230** | **22** | **102** | 105 | **109** |
 | Matched | Align | 229 | **22** | **102** | **106** | 107 |
 
+![Every recorded answer on the fresh panel, one circle per question and a dot where the reply matched. Chat matched 77 of 256 and completed 2 of 32 situations, CE 177 and 16, Align 176 and 15.](../assets/results.svg)
+
 The final three columns count pairs where **both** answers are correct. Changing the person or swapping facts should change the answer. Reversing the order of presentation should preserve it. Each pair differs in only one of these dimensions.
 
 CE improved exact counts on 25 fresh scenarios, tied on six and lost on one. The one-answer gap between CE and Align gives little reason to prefer the more complex objective. In a follow-up check, the four selected heads favored the correct value over its rival on 233/256 fresh prompts for Align. It still missed 57 of those 233 answers. An internal attention measure alone cannot establish understanding.
@@ -90,6 +94,8 @@ Before training we required 231/256 individual answers and 26/32 complete scenar
 ### 1. More training did not fix the continuations
 
 During pretraining the held-out loss fell from 3.9241 at roughly 250 million targets to 3.2442 at 3,000,041,472. Two separate continuations then gave the same starting base 250,019,840 more targets each. A random control reached 3.3061 and the more aggressively filtered mix reached 3.3017. Both were worse than the starting base. All three versions failed all 64 writing rubrics under greedy decoding. We kept the original base.
+
+![Held-out loss of Base D at twelve checkpoints, from 3.9241 to 3.2442, with the two continuations ending at 3.3061 and 3.3017.](../assets/training.svg)
 
 **Lesson.** Compare each new training recipe with the untouched checkpoint. Beating another continuation can still mean losing ground.
 

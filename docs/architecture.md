@@ -6,15 +6,7 @@ Dhad is a dense, causal Transformer trained from random initialization. Every to
 
 ## Follow one token
 
-```mermaid
-flowchart LR
-    A["Arabic text"] --> B["32K byte-level BPE"]
-    B --> C["Embedding · 576"]
-    C --> D["20 decoder blocks"]
-    D --> E["RMSNorm"]
-    E --> F["32,000 next-token scores"]
-    C -. shared weights .-> F
-```
+![Inside Dhad 90M. A token passes through a 32,000 by 576 embedding, twenty identical decoder blocks, a final RMSNorm and the same embedding table again to score the next token. Each block has grouped-query attention and a SwiGLU feed-forward path. Parameters: embedding 18,432,000, attention 17,694,720, feed-forward 53,084,160, RMSNorm scales 23,616.](../assets/architecture.svg)
 
 1. The embedding table turns each integer ID into a vector of 576 numbers.
 2. Each block uses RMSNorm with epsilon `1e-5` before both attention and the feed-forward network. Each sublayer adds its result back to its input.
