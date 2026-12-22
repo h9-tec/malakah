@@ -1,0 +1,759 @@
+{
+  "format_version": 1,
+  "guide": "../docs/data.md",
+  "scope": "Historical inputs and provenance. License labels refer to individual sources. Null revisions indicate unpinned historical streams.",
+  "sources": {
+    "fineweb2": {
+      "url": "https://huggingface.co/datasets/HuggingFaceFW/fineweb-2",
+      "credit": "Hugging Face FineWeb team and Common Crawl",
+      "terms": "ODC-By-1.0",
+      "note": "Arabic arb_Arab. Check terms for underlying pages."
+    },
+    "hq": {
+      "url": "https://huggingface.co/datasets/epfml/FineWeb2-HQ",
+      "credit": "EPFL Machine Learning and Optimization Laboratory and FineWeb2 contributors",
+      "terms": "ODC-By-1.0",
+      "note": "Filtered FineWeb2. Arabic arb_Arab."
+    },
+    "edu_ar": {
+      "url": "https://huggingface.co/datasets/nizarun/FineWeb-Edu-Arabic-24M",
+      "credit": "nizarun and Hugging Face FineWeb-Edu contributors",
+      "terms": "ODC-By-1.0",
+      "note": "Translated English documents. Retain NOTICE.md. Common Crawl terms also apply."
+    },
+    "wiki_monthly": {
+      "url": "https://huggingface.co/datasets/omarkamali/wikipedia-monthly",
+      "credit": "Arabic Wikipedia contributors, packaged by omarkamali",
+      "terms": "CC-BY-SA-4.0",
+      "note": "Moving latest.ar. Retain article revision and attribution."
+    },
+    "arwiki": {
+      "url": "https://huggingface.co/datasets/wikimedia/wikipedia",
+      "credit": "Arabic Wikipedia contributors and Wikimedia",
+      "terms": "CC-BY-SA-3.0 and GFDL with exceptions per card",
+      "note": "20231101.ar. Retain article revision and attribution."
+    },
+    "hindawi": {
+      "url": "https://huggingface.co/datasets/mohres/The_Arabic_E-Book_Corpus",
+      "credit": "Book authors, translators, Hindawi Foundation and mohres",
+      "terms": "CC-BY-4.0",
+      "note": "Check each edition and translation separately."
+    },
+    "shamela": {
+      "url": "https://huggingface.co/datasets/AuthenticIlm/Shamela4_Full_DB",
+      "credit": "AuthenticIlm and al-Maktaba al-Shamela, editors and publishers",
+      "terms": "Conflicting terms",
+      "note": "MIT metadata. Card restricts use to research and personal use. Compilation, digitization and edition rights require review."
+    },
+    "tashkeel": {
+      "url": "https://huggingface.co/datasets/Abdou/arabic-tashkeel-dataset",
+      "credit": "Abdou and the underlying contributors",
+      "terms": "MIT metadata",
+      "note": "Mixed sources including Tashkeela, Shamela, poetry and Wikipedia with generated diacritics. Check component terms."
+    },
+    "books": {
+      "url": "https://huggingface.co/datasets/Bayanat-Labs/open-arabic-books",
+      "credit": "Bayanat Labs, Andreas Hallberg (University of Gothenburg, 2024), Hindawi Foundation and book authors",
+      "terms": "CC-BY-4.0",
+      "note": "Selected chapters from untranslated originals. See LICENSE-sources.md, https://doi.org/10.5878/7rbh-gy93 and book credits."
+    },
+    "hplt": {
+      "url": "https://hplt-project.org/datasets/v3.0",
+      "credit": "HPLT project and contributing websites",
+      "terms": "CC0-1.0 for packaging only",
+      "note": "Underlying web content has separate rights."
+    },
+    "tydi": {
+      "url": "https://huggingface.co/datasets/google-research-datasets/tydiqa",
+      "credit": "Google Research, Clark et al. and Wikipedia contributors",
+      "terms": "Apache-2.0",
+      "note": "Arabic GoldP. Validation was used for exclusions. Check Wikipedia rights separately."
+    },
+    "aya": {
+      "url": "https://huggingface.co/datasets/CohereLabs/aya_dataset",
+      "credit": "Cohere for AI and Aya contributors",
+      "terms": "Apache-2.0",
+      "note": "Selected original Arabic annotations including dialects."
+    },
+    "oasst": {
+      "url": "https://huggingface.co/datasets/OpenAssistant/oasst1",
+      "credit": "OpenAssistant contributors",
+      "terms": "Apache-2.0",
+      "note": "Selected Arabic question and reply pairs."
+    },
+    "aeconvs": {
+      "url": "https://huggingface.co/datasets/afnankhth/AEConvs",
+      "credit": "Afnan Alkhathlan and Abdulrahman A. Mirza",
+      "terms": "CC-BY-4.0",
+      "note": "Selected and reformatted Arabic dialogue from ten groups."
+    },
+    "geo": {
+      "url": "https://www.geonames.org/export/",
+      "credit": "GeoNames",
+      "terms": "CC BY",
+      "note": "Selected country facts with Arabic labels."
+    },
+    "teacher": {
+      "url": "https://www.moonshot.ai/",
+      "credit": "Moonshot AI Kimi",
+      "terms": "Output terms unverified",
+      "note": "Prior synthetic teacher dialogues. Access and generation depended on the original provider agreement. No public dataset URL."
+    },
+    "camel": {
+      "url": "https://camel-tools.readthedocs.io/en/stable/reference/packages.html",
+      "credit": "CAMeL Lab, NYU Abu Dhabi",
+      "terms": "MIT for code, GPL v2 for the two resources listed here",
+      "note": "Training segmentation with disambig-mle-calima-msa-r13 and morphology-db-msa-r13. No resources bundled."
+    }
+  },
+  "tokenizer": {
+    "sha256": "30e90eaf3ddd7d03a7471ea26449ecb7c0233df0036ec45b8f17f6669bd34e6e",
+    "corpus_seed": 1234,
+    "corpus_revision": null,
+    "documents": {
+      "hq": {
+        "train_docs": 202921,
+        "heldout_docs": 5144
+      },
+      "wiki_monthly": {
+        "train_docs": 22807,
+        "heldout_docs": 575
+      },
+      "shamela": {
+        "train_docs": 151380,
+        "heldout_docs": 3726
+      },
+      "hindawi": {
+        "train_docs": 499,
+        "heldout_docs": 14
+      }
+    },
+    "segmentation": "camel"
+  },
+  "base_d": {
+    "tokens": 3000041472,
+    "documents": 4325208,
+    "pool_tokens": 3390523663,
+    "shuffle_seed": 30977,
+    "used_tokens_by_pack": {
+      "prose": 7774657,
+      "curated": 382343163,
+      "legacy_ar": 902038786,
+      "hq50": 11624536,
+      "edu1": 573324149,
+      "web5": 570972490,
+      "web11": 551963691
+    },
+    "legacy_ar": {
+      "revision": null,
+      "sources": [
+        "hq",
+        "wiki_monthly",
+        "shamela",
+        "hindawi",
+        "tashkeel"
+      ]
+    },
+    "pack_inputs": [
+      {
+        "pack": "prose",
+        "file": "train.bin",
+        "sha256": "1b64664adb686cef050ad174c448c9b173046b7102a2fe2ca877614db6225b17",
+        "used_tokens": 7774657
+      },
+      {
+        "pack": "curated",
+        "file": "train.bin",
+        "sha256": "3f98f48af67c12a66688555653dc79d96c419584604ff47c952dc5a3a9c5b30e",
+        "used_tokens": 382343163
+      },
+      {
+        "pack": "legacy_ar",
+        "file": "tokens_0000.bin",
+        "sha256": "8efbe92aba05414f98f2b3f8ddf797315dcb4983601f5d2347306c3950250d75",
+        "used_tokens": 156608776
+      },
+      {
+        "pack": "legacy_ar",
+        "file": "tokens_0001.bin",
+        "sha256": "f2242b14ce8d0554af6ecae63e5505a58436f04388c20bc113785d1d572a8de6",
+        "used_tokens": 160246954
+      },
+      {
+        "pack": "legacy_ar",
+        "file": "tokens_0002.bin",
+        "sha256": "b46ba35f0c1f8fc1400f19845c2a1158b3e4988899ba161e1b25def4bc5a188d",
+        "used_tokens": 162492497
+      },
+      {
+        "pack": "legacy_ar",
+        "file": "tokens_0003.bin",
+        "sha256": "3f5750de44dbacd0125f8a86bc9b4117949f0918c46ac1dd7463014cfc9064d0",
+        "used_tokens": 161046183
+      },
+      {
+        "pack": "legacy_ar",
+        "file": "tokens_0004.bin",
+        "sha256": "dec8606dfc0558ee3f4c59933e8fe408bdda3a890e008b630576d31e69293ef6",
+        "used_tokens": 146872744
+      },
+      {
+        "pack": "legacy_ar",
+        "file": "tokens_0005.bin",
+        "sha256": "e3c35482f914988659b52028c3f7bfab55b3b1627997e983f44afb5587a612b3",
+        "used_tokens": 97086417
+      },
+      {
+        "pack": "legacy_ar",
+        "file": "tokens_0006.bin",
+        "sha256": "c21a9c598db27b7dc1f75d6cfccee16881a18d6ca695dbfee8ba888cd906f95f",
+        "used_tokens": 17685215
+      },
+      {
+        "pack": "hq50",
+        "file": "train.bin",
+        "sha256": "c87ca304f844fd5cb1bdf6c7d5a863866cb4361193054215038de256d8a8b0ec",
+        "used_tokens": 11624536
+      },
+      {
+        "pack": "edu1",
+        "file": "train.bin",
+        "sha256": "e319c48246ca243214189da039a3a18ddf494a1574e89cec15cf12349b66540e",
+        "used_tokens": 573324149
+      },
+      {
+        "pack": "web5",
+        "file": "train.bin",
+        "sha256": "eebf24d60daf21a14cc092278ab65ffed043ebc0d37f6630e1764fea6f3e15f8",
+        "used_tokens": 570972490
+      },
+      {
+        "pack": "web11",
+        "file": "train.bin",
+        "sha256": "d1515c8e8af0992cdcc4f8dd3566f6ab978de199a135484031743a00b7a34d09",
+        "used_tokens": 551963691
+      }
+    ],
+    "packed_shards_sha256": {
+      "00.bin": "aca61e426a70acd867b1531b09ed0d5a3c6a7ee0e469c4e3c820dca9c0b4bc8e",
+      "01.bin": "bbe506be82092614b281412401d5e3e1d34c56ac76b9b728f6ae8b2dd32bc5ec",
+      "02.bin": "6a00a65e6f2381a9f7b733885efe543b5f889af77e6ae5cdd1a9743ad43d979c",
+      "03.bin": "d0ba66e8d3dbac67a6da90b74086a0f8e7119826fb25ae944c564c0b22d62fc1",
+      "04.bin": "b1a5791230ef3d00fbcab09d26e863e43b1bc65d6e26dd649582fd6df89945a2",
+      "05.bin": "918c32ceae5a2e0cf83ace799e120a99160e48225d6a300b821c43b5a2f6c6a8",
+      "06.bin": "7bacc4cf351ed08b7def95082edf2829b7c704d558524f317940bebc5b07fa66",
+      "07.bin": "6b54b694015d37e40f62c7612bd18fc9b35e99f4dd60c01e2365c23da365071b",
+      "08.bin": "930bb3440ed9763ba5d4c7a81834adf8d5b0e71079b6b800b2fc8652a686e9aa",
+      "09.bin": "b7d1f01f145d393ea65ec242508fa86b075bf29ccd2e95bf043ed40645764bd1",
+      "10.bin": "4b2b6c126f50e92a0d6dd3a71ee5f07378869922b614ced0f5827093c7af969c",
+      "11.bin": "dc64244780830a4a99de45da3100b9d103464027918d09c6e984ab73fb2e1333",
+      "val.bin": "71742d50b15713ea1391aaddcea54f15134df26714e88d17a1b33eb97c2995d0"
+    },
+    "upstream_inputs": [
+      {
+        "pack": "hq50",
+        "source": "hq",
+        "url": "https://huggingface.co/datasets/epfml/FineWeb2-HQ/resolve/c0c06e94fd3a44ae9e802b2b0fc533817601eb5e/arb_Arab/000_00050.parquet",
+        "sha256": "958509799c14cff935285783f6f661d118a7ee2d191374f24811235622ea6063"
+      },
+      {
+        "pack": "edu1",
+        "source": "edu_ar",
+        "url": "https://huggingface.co/datasets/nizarun/FineWeb-Edu-Arabic-24M/resolve/f53906e9cd10cab261f44a89a59c8496b5c99ce8/data/model-a-01-of-07.parquet",
+        "sha256": "eaade74f557fd3da323cb7aa50518565bf2cb576d21f2c530a1231c28c748803"
+      },
+      {
+        "pack": "web5",
+        "source": "fineweb2",
+        "url": "https://huggingface.co/datasets/HuggingFaceFW/fineweb-2/resolve/af9c13333eb981300149d5ca60a8e9d659b276b9/data/arb_Arab/train/001_00000.parquet",
+        "sha256": "b491c18664901885539e4c40dfe53de371baee0c7987408467d533a0ab23cda6"
+      },
+      {
+        "pack": "web11",
+        "source": "fineweb2",
+        "url": "https://huggingface.co/datasets/HuggingFaceFW/fineweb-2/resolve/af9c13333eb981300149d5ca60a8e9d659b276b9/data/arb_Arab/train/002_00001.parquet",
+        "sha256": "eea8ce0615f0d2becca02330a5452be680543a875c7cdb0deba8405ca33c1caa"
+      },
+      {
+        "pack": "curated",
+        "part": "books",
+        "source": "hindawi",
+        "url": "https://huggingface.co/datasets/mohres/The_Arabic_E-Book_Corpus/resolve/7d26ca7c2041064a7f36f03ecb4c5c1dd1a15e1a/data-00001-of-00002.arrow",
+        "sha256": "48643253c0cffe6d2a2815922eeac7f63677100efccb074ab52ad5c06055727f"
+      },
+      {
+        "pack": "curated",
+        "part": "arwiki",
+        "source": "arwiki",
+        "url": "https://huggingface.co/datasets/wikimedia/wikipedia/resolve/b04c8d1ceb2f5cd4588862100d08de323dccfbaa/20231101.ar/train-00001-of-00007.parquet",
+        "sha256": "66f657f16a9e00e914d6c244d3783c93d30594db8c9d2e745d8f26647c9aeff2"
+      },
+      {
+        "pack": "curated",
+        "part": "arwiki",
+        "source": "arwiki",
+        "url": "https://huggingface.co/datasets/wikimedia/wikipedia/resolve/b04c8d1ceb2f5cd4588862100d08de323dccfbaa/20231101.ar/train-00002-of-00007.parquet",
+        "sha256": "b4fd836164dab95ea52fc2893f0e31bcfb9f3eae6da21da3b7adc4befde80321"
+      },
+      {
+        "pack": "curated",
+        "part": "arwiki",
+        "source": "arwiki",
+        "url": "https://huggingface.co/datasets/wikimedia/wikipedia/resolve/b04c8d1ceb2f5cd4588862100d08de323dccfbaa/20231101.ar/train-00003-of-00007.parquet",
+        "sha256": "d862193b6609dcec78b576a7f45a07f78a77ffb1806b72f924b03d98f1e27046"
+      },
+      {
+        "pack": "curated",
+        "part": "arwiki",
+        "source": "arwiki",
+        "url": "https://huggingface.co/datasets/wikimedia/wikipedia/resolve/b04c8d1ceb2f5cd4588862100d08de323dccfbaa/20231101.ar/train-00004-of-00007.parquet",
+        "sha256": "f035e9118745d465529d48b0b1893824a4f266af2474694dcd35823e767aad17"
+      },
+      {
+        "pack": "curated",
+        "part": "arwiki",
+        "source": "arwiki",
+        "url": "https://huggingface.co/datasets/wikimedia/wikipedia/resolve/b04c8d1ceb2f5cd4588862100d08de323dccfbaa/20231101.ar/train-00005-of-00007.parquet",
+        "sha256": "03420a8095482e9037c277718bae5c758a78432d48cead4398da471a54858fe6"
+      },
+      {
+        "pack": "curated",
+        "part": "arwiki",
+        "source": "arwiki",
+        "url": "https://huggingface.co/datasets/wikimedia/wikipedia/resolve/b04c8d1ceb2f5cd4588862100d08de323dccfbaa/20231101.ar/train-00006-of-00007.parquet",
+        "sha256": "cd4ee6dcb7719a26c04bf48f0f2264660b1aa5b7fddad6e404cf3c53630cc561"
+      },
+      {
+        "pack": "curated",
+        "part": "wiki0",
+        "source": "arwiki",
+        "url": "https://huggingface.co/datasets/wikimedia/wikipedia/resolve/b04c8d1ceb2f5cd4588862100d08de323dccfbaa/20231101.ar/train-00000-of-00007.parquet",
+        "sha256": "6de412f7c2c02369f90190172c92f251ca72536146784468ffad1eddeaac8035"
+      },
+      {
+        "pack": "curated",
+        "part": "press1",
+        "source": "fineweb2",
+        "url": "https://huggingface.co/datasets/HuggingFaceFW/fineweb-2/resolve/af9c13333eb981300149d5ca60a8e9d659b276b9/data/arb_Arab/train/004_00002.parquet",
+        "sha256": "52a99fa47689eae9612f58dcf7e0ee592b86583a9f32c57d5176264abe63a41e"
+      },
+      {
+        "pack": "curated",
+        "part": "press2",
+        "source": "fineweb2",
+        "url": "https://huggingface.co/datasets/HuggingFaceFW/fineweb-2/resolve/af9c13333eb981300149d5ca60a8e9d659b276b9/data/arb_Arab/train/002_00004.parquet",
+        "sha256": "0372ca736419dd43d08d72b358a2ab3f5be27be3627837de9be131afd2b6b905"
+      },
+      {
+        "pack": "curated",
+        "part": "press3",
+        "source": "fineweb2",
+        "url": "https://huggingface.co/datasets/HuggingFaceFW/fineweb-2/resolve/af9c13333eb981300149d5ca60a8e9d659b276b9/data/arb_Arab/train/003_00003.parquet",
+        "sha256": "00cb23496f9f8ba14e266d420787c82f65c9f8685785ddd0b72a5927fd8fa2d1"
+      },
+      {
+        "pack": "curated",
+        "part": "press4",
+        "source": "fineweb2",
+        "url": "https://huggingface.co/datasets/HuggingFaceFW/fineweb-2/resolve/af9c13333eb981300149d5ca60a8e9d659b276b9/data/arb_Arab/train/004_00001.parquet",
+        "sha256": "79eea8cb9c74c5b3ee6059553b5bb5b91aa2ab8294a1341031966f36fe9f7a54"
+      },
+      {
+        "pack": "curated",
+        "part": "press5",
+        "source": "fineweb2",
+        "url": "https://huggingface.co/datasets/HuggingFaceFW/fineweb-2/resolve/af9c13333eb981300149d5ca60a8e9d659b276b9/data/arb_Arab/train/004_00000.parquet",
+        "sha256": "f7e146d048c38aa995e7776c10fa727818fc07250a153c470c349db360bcf4d5"
+      },
+      {
+        "pack": "curated",
+        "part": "press6",
+        "source": "fineweb2",
+        "url": "https://huggingface.co/datasets/HuggingFaceFW/fineweb-2/resolve/af9c13333eb981300149d5ca60a8e9d659b276b9/data/arb_Arab/train/004_00003.parquet",
+        "sha256": "ba9d6f2a3d2f0b11ef6273db5770cb9b9cbe6760b2893704017d04ca5afde501"
+      },
+      {
+        "pack": "curated",
+        "part": "press7",
+        "source": "fineweb2",
+        "url": "https://huggingface.co/datasets/HuggingFaceFW/fineweb-2/resolve/af9c13333eb981300149d5ca60a8e9d659b276b9/data/arb_Arab/train/004_00004.parquet",
+        "sha256": "6dd6fb8be0c67e9e6c2b12b8b2e8d1089c385003722db10cb48904e747daeba8"
+      },
+      {
+        "pack": "curated",
+        "part": "edu",
+        "source": "edu_ar",
+        "url": "https://huggingface.co/datasets/nizarun/FineWeb-Edu-Arabic-24M/resolve/f53906e9cd10cab261f44a89a59c8496b5c99ce8/data/model-a-00-of-07.parquet",
+        "sha256": "b3d5b3e8342c17c9288f81a49708a284108767596071386eb57f2d32d91e84a0"
+      },
+      {
+        "pack": "curated",
+        "part": "edu",
+        "source": "edu_ar",
+        "url": "https://huggingface.co/datasets/nizarun/FineWeb-Edu-Arabic-24M/resolve/f53906e9cd10cab261f44a89a59c8496b5c99ce8/data/model-b1-00-of-17.parquet",
+        "sha256": "9be8dc0f8caa11ee1188bfe031f7ed895b71b1e8f11fea49a432952d08c42b0a"
+      },
+      {
+        "pack": "curated",
+        "part": "lessons",
+        "source": "edu_ar",
+        "url": "https://huggingface.co/datasets/nizarun/FineWeb-Edu-Arabic-24M/resolve/f53906e9cd10cab261f44a89a59c8496b5c99ce8/data/model-b2-00-of-02.parquet",
+        "sha256": "2f183858ec1dc31d89c019715bd3acc10e5a49af3aa71a64a3c52613feea395b"
+      },
+      {
+        "pack": "prose",
+        "source": "books",
+        "url": "https://huggingface.co/datasets/Bayanat-Labs/open-arabic-books/resolve/39876c0e7f28c2d16887c7c139800e0df9f87263/data/chapters/part-00000.parquet",
+        "sha256": "9cc54cf0bb82c228db3c6b6b11d9331b7768f22f3ee8d69aed0bda9ef813de8c"
+      },
+      {
+        "pack": "prose",
+        "source": "books",
+        "url": "https://huggingface.co/datasets/Bayanat-Labs/open-arabic-books/resolve/39876c0e7f28c2d16887c7c139800e0df9f87263/data/chapters/part-00001.parquet",
+        "sha256": "8f2365ef64352a92bc39675b1345e50b27967b8a22c4e7ac0c21f5d1d11e6f28"
+      },
+      {
+        "pack": "prose",
+        "source": "books",
+        "url": "https://huggingface.co/datasets/Bayanat-Labs/open-arabic-books/resolve/39876c0e7f28c2d16887c7c139800e0df9f87263/data/metadata/part-00000.parquet",
+        "sha256": "c04e86375cef8cc36e1ad4df28d429455774259750a70cbcdb3442b523b95220"
+      },
+      {
+        "pack": "prose",
+        "source": "books",
+        "url": "https://huggingface.co/datasets/Bayanat-Labs/open-arabic-books/resolve/39876c0e7f28c2d16887c7c139800e0df9f87263/LICENSE-sources.md",
+        "sha256": "071b118f651e95250dfcc87e098ccde5534461844a3d3dda7e2d32b5bf18c870"
+      },
+      {
+        "pack": "prose",
+        "source": "hplt",
+        "url": "https://data.hplt-project.org/three/sorted/ars_Arab/9_1.jsonl.zst",
+        "sha256": "1439b4be6730c3b1890b77e90bb774577f7f0d2fdbe8fbb3fe5f918b00fb8a9f",
+        "prose_train_tokens_before_base_filter": 0
+      },
+      {
+        "pack": "prose",
+        "source": "hplt",
+        "url": "https://data.hplt-project.org/three/sorted/arz_Arab/9_1.jsonl.zst",
+        "sha256": "e1dcc22f5565445a38aa8ba50ffd0357730747c93db1e4fa687c1598c1ab4918",
+        "prose_train_tokens_before_base_filter": 249581
+      },
+      {
+        "pack": "prose",
+        "source": "hplt",
+        "url": "https://data.hplt-project.org/three/sorted/apc_Arab/8_1.jsonl.zst",
+        "sha256": "d4fc04a7a2df869d347d769911559cb864cda5836771cc53a4c6a31bdf8ec33b",
+        "prose_train_tokens_before_base_filter": 400
+      },
+      {
+        "pack": "prose",
+        "source": "hplt",
+        "url": "https://data.hplt-project.org/three/sorted/ars_Arab/8_1.jsonl.zst",
+        "sha256": "9f3d48c3929397170c614bd51130e1b689cb1baa2de6d68667bd0292bf887167",
+        "prose_train_tokens_before_base_filter": 3457
+      },
+      {
+        "pack": "prose",
+        "source": "hplt",
+        "url": "https://data.hplt-project.org/three/sorted/arz_Arab/8_1.jsonl.zst",
+        "sha256": "16c2b073b9a70c4bb5212fe2f9726a76ef528801d49d646becca76dc70dee6b7",
+        "prose_train_tokens_before_base_filter": 1188320
+      },
+      {
+        "pack": "prose",
+        "source": "hplt",
+        "url": "https://data.hplt-project.org/three/sorted/apc_Arab/7_1.jsonl.zst",
+        "sha256": "a31b4c32389aae74d33f277892017be74763f4ab8220f25cb576f1a03fa0a073",
+        "prose_train_tokens_before_base_filter": 421
+      },
+      {
+        "pack": "prose",
+        "source": "hplt",
+        "url": "https://data.hplt-project.org/three/sorted/ars_Arab/7_1.jsonl.zst",
+        "sha256": "ed5e0c8ea800a72ab225ed46a4b5ed678ad189ab370cf1571e6c6e53df482bdb",
+        "prose_train_tokens_before_base_filter": 9674
+      },
+      {
+        "pack": "prose",
+        "source": "hplt",
+        "url": "https://data.hplt-project.org/three/sorted/arz_Arab/7_1.jsonl.zst",
+        "sha256": "b60e283f9726e58a78a6f2ab0556ed8201b2e54790a5216ca20b6bdba4b26704",
+        "prose_train_tokens_before_base_filter": 1720401
+      },
+      {
+        "pack": "prose",
+        "source": "hplt",
+        "url": "https://data.hplt-project.org/three/sorted/apc_Arab/6_1.jsonl.zst",
+        "sha256": "fc59747e78836e5647774ba8d173cd4c96968f2c12641fdf9e43ee622c12e417",
+        "prose_train_tokens_before_base_filter": 926
+      },
+      {
+        "pack": "prose",
+        "source": "hplt",
+        "url": "https://data.hplt-project.org/three/sorted/ars_Arab/6_1.jsonl.zst",
+        "sha256": "c8be5363bba85d95d3f63b44bf01a722b0b312de7633ce2486728fa0fb96fe3e",
+        "prose_train_tokens_before_base_filter": 8624
+      },
+      {
+        "pack": "prose",
+        "source": "hplt",
+        "url": "https://data.hplt-project.org/three/sorted/arz_Arab/6_1.jsonl.zst",
+        "sha256": "b039227962196e128495a5dbaf8c90373c1219bc8407bb3600c21f8221b791a1",
+        "prose_train_tokens_before_base_filter": 1764602
+      },
+      {
+        "pack": "prose",
+        "source": "hplt",
+        "url": "https://data.hplt-project.org/three/sorted/arb_Arab/10_1.jsonl.zst",
+        "sha256": "04ca4b3f7959ccb0d079559fbc37da0582f2a1c440df6f7577e9fb22ee96cf0a",
+        "prose_train_tokens_before_base_filter": 3526540
+      }
+    ],
+    "prose_candidate_book_urls": [
+      "https://www.hindawi.org/books/16085306/",
+      "https://www.hindawi.org/books/20902971/",
+      "https://www.hindawi.org/books/26938058/",
+      "https://www.hindawi.org/books/29285358/",
+      "https://www.hindawi.org/books/36380615/",
+      "https://www.hindawi.org/books/36859290/",
+      "https://www.hindawi.org/books/39193740/",
+      "https://www.hindawi.org/books/39429691/",
+      "https://www.hindawi.org/books/39480526/",
+      "https://www.hindawi.org/books/48375831/",
+      "https://www.hindawi.org/books/49195362/",
+      "https://www.hindawi.org/books/57138360/",
+      "https://www.hindawi.org/books/57957960/",
+      "https://www.hindawi.org/books/63739739/",
+      "https://www.hindawi.org/books/71316295/",
+      "https://www.hindawi.org/books/71928390/",
+      "https://www.hindawi.org/books/74640940/",
+      "https://www.hindawi.org/books/79685353/",
+      "https://www.hindawi.org/books/82613636/",
+      "https://www.hindawi.org/books/83096496/",
+      "https://www.hindawi.org/books/90520707/",
+      "https://www.hindawi.org/books/90684824/",
+      "https://www.hindawi.org/books/90820505/",
+      "https://www.hindawi.org/books/91480429/",
+      "https://www.hindawi.org/books/91575858/",
+      "https://www.hindawi.org/books/91582486/",
+      "https://www.hindawi.org/books/91628042/",
+      "https://www.hindawi.org/books/91831582/",
+      "https://www.hindawi.org/books/91915385/",
+      "https://www.hindawi.org/books/91931968/",
+      "https://www.hindawi.org/books/92024806/",
+      "https://www.hindawi.org/books/92518157/",
+      "https://www.hindawi.org/books/92529537/",
+      "https://www.hindawi.org/books/92741931/",
+      "https://www.hindawi.org/books/92914940/",
+      "https://www.hindawi.org/books/92963020/",
+      "https://www.hindawi.org/books/93039714/",
+      "https://www.hindawi.org/books/93083740/",
+      "https://www.hindawi.org/books/93524790/",
+      "https://www.hindawi.org/books/93579268/",
+      "https://www.hindawi.org/books/93638206/",
+      "https://www.hindawi.org/books/93717253/",
+      "https://www.hindawi.org/books/94053925/",
+      "https://www.hindawi.org/books/95193528/",
+      "https://www.hindawi.org/books/95716864/",
+      "https://www.hindawi.org/books/95849508/",
+      "https://www.hindawi.org/books/95927048/",
+      "https://www.hindawi.org/books/96468508/",
+      "https://www.hindawi.org/books/96853080/",
+      "https://www.hindawi.org/books/96940275/",
+      "https://www.hindawi.org/books/96948464/",
+      "https://www.hindawi.org/books/97029505/",
+      "https://www.hindawi.org/books/97053705/",
+      "https://www.hindawi.org/books/97183585/",
+      "https://www.hindawi.org/books/97186416/"
+    ]
+  },
+  "broad90_chat": {
+    "parent": "base_d",
+    "seed": 90237,
+    "rows": 45663,
+    "tokens": 2092688,
+    "answer_tokens_including_eos": 499737,
+    "rows_by_pack": {
+      "contrast": 12600,
+      "qa90-02": 8441,
+      "natural-01": 4142,
+      "qa90-01": 18154,
+      "write90-02": 1338,
+      "train": 232,
+      "original": 756
+    },
+    "rows_by_tag": {
+      "contrast/arithmetic": 1828,
+      "contrast/cause": 1242,
+      "contrast/difference": 1248,
+      "contrast/grouping": 798,
+      "contrast/location": 718,
+      "contrast/move": 1166,
+      "contrast/order": 1700,
+      "contrast/ownership": 1000,
+      "contrast/roles": 1200,
+      "contrast/transfer": 1700,
+      "natural-01/aya": 1418,
+      "natural-01/dialogue": 21,
+      "natural-01/oasst1": 3,
+      "natural-01/tydi": 2700,
+      "original/egypt/casual": 9,
+      "original/egypt/location": 48,
+      "original/egypt/notice": 48,
+      "original/egypt/preference": 48,
+      "original/egypt/shift": 12,
+      "original/egypt/thread": 24,
+      "original/gulf/casual": 9,
+      "original/gulf/location": 48,
+      "original/gulf/notice": 48,
+      "original/gulf/preference": 48,
+      "original/gulf/shift": 12,
+      "original/gulf/thread": 24,
+      "original/levant/casual": 9,
+      "original/levant/location": 48,
+      "original/levant/notice": 48,
+      "original/levant/preference": 48,
+      "original/levant/shift": 12,
+      "original/levant/thread": 24,
+      "original/msa/casual": 9,
+      "original/msa/location": 48,
+      "original/msa/notice": 48,
+      "original/msa/preference": 48,
+      "original/msa/shift": 12,
+      "original/msa/thread": 24,
+      "qa90-01/binding": 484,
+      "qa90-01/calculation": 1255,
+      "qa90-01/exchange": 191,
+      "qa90-01/exercise": 2649,
+      "qa90-01/extra": 742,
+      "qa90-01/legacy": 1892,
+      "qa90-01/math": 2721,
+      "qa90-01/quantities": 1595,
+      "qa90-01/recall": 581,
+      "qa90-01/related": 570,
+      "qa90-01/relations": 697,
+      "qa90-01/science": 45,
+      "qa90-01/social": 455,
+      "qa90-01/switch_exercise": 821,
+      "qa90-01/switch_math": 950,
+      "qa90-01/switch_social": 696,
+      "qa90-01/switch_topic": 558,
+      "qa90-01/topic": 1252,
+      "qa90-02/binding": 166,
+      "qa90-02/calculation": 145,
+      "qa90-02/details": 900,
+      "qa90-02/everyday": 706,
+      "qa90-02/exchange": 159,
+      "qa90-02/exercise": 251,
+      "qa90-02/extra": 250,
+      "qa90-02/grouping": 1450,
+      "qa90-02/legacy": 208,
+      "qa90-02/math": 279,
+      "qa90-02/new_topic": 1316,
+      "qa90-02/phase": 40,
+      "qa90-02/physics": 598,
+      "qa90-02/quantities": 255,
+      "qa90-02/recall": 103,
+      "qa90-02/related": 180,
+      "qa90-02/relations": 253,
+      "qa90-02/science": 183,
+      "qa90-02/social": 176,
+      "qa90-02/switch_exercise": 179,
+      "qa90-02/switch_math": 150,
+      "qa90-02/switch_social": 154,
+      "qa90-02/switch_topic": 142,
+      "qa90-02/topic": 198,
+      "train/aya": 231,
+      "train/oasst1": 1,
+      "write90-02/aya_long": 72,
+      "write90-02/personal": 153,
+      "write90-02/scenes": 166,
+      "write90-02/topics": 947
+    },
+    "inherited_subset_matches": {
+      "teacher_dialogue": 992,
+      "geo": 448
+    },
+    "pack_inputs_sha256": {
+      "natural-01": "3fd66f1b4b73a49433fe6c9f93270da04f805012571dca489326d41a4e643e13",
+      "qa90-01": "1d145a020add6964923a6e1f5b98b48a4244d068b8b590133c1432bc766c77b4",
+      "qa90-02": "f955f85de5856f39ee0c4a638010c8a4f97d2141d4bc8da2dd6ac9ba62ddc99f",
+      "write90-02": "35e1f515e90cce32ec809e1c495daeee07f2826cf9722ab3121e6ff1095d84e0",
+      "aya-00.parquet": "51baa85043b569ba117f41516b32d1b0e4e2647fb203a08933f98a556fb1fb06",
+      "oasst1.parquet": "bbfadf5ed1278ba2208c837fdcad865adf65f5df55d80abadab2745db13fcb5e",
+      "natural-sft-overlap": "115f89724d40b10a4e003994e98c66655d8fa69d57700b74e8c754cce77c5ba0"
+    },
+    "output_sha256": {
+      "train.npz": "6d864cb7b1552b8168ac86f2138ddc93315505f34dbc2b31901840b725a8222c",
+      "train.jsonl": "f689ff41de4ed3560d4335ace0c235c09f4c41bdfd65a126dbd08234de475f7b"
+    },
+    "upstream_inputs": [
+      {
+        "role": "train",
+        "source": "tydi",
+        "url": "https://huggingface.co/datasets/google-research-datasets/tydiqa/resolve/da78f23f9119363459acbaf46bf89426ff26c259/secondary_task/train-00000-of-00001.parquet",
+        "sha256": "8139944554bcd89f6c4b167b93c9a63ec44a6d97b8caebe049061f78fcc0e786"
+      },
+      {
+        "role": "exclude",
+        "source": "tydi",
+        "url": "https://huggingface.co/datasets/google-research-datasets/tydiqa/resolve/da78f23f9119363459acbaf46bf89426ff26c259/secondary_task/validation-00000-of-00001.parquet",
+        "sha256": "38760fbfc8fa4d0765026d56cfbb65a39231ad8cf5afef40f9c962a26bd3f94d"
+      },
+      {
+        "role": "train",
+        "source": "aya",
+        "url": "https://huggingface.co/datasets/CohereLabs/aya_dataset/resolve/f9ea04583f02a8f86404ff6c58bf75fe637df8a2/data/train-00000-of-00001.parquet",
+        "sha256": "51baa85043b569ba117f41516b32d1b0e4e2647fb203a08933f98a556fb1fb06"
+      },
+      {
+        "role": "train",
+        "source": "aeconvs",
+        "url": "https://huggingface.co/datasets/afnankhth/AEConvs/resolve/5834c689637e581a72a4267bfd4e8e10fbc82054/AEConvs.csv",
+        "sha256": "72e60c13a4ddc0cadf982ee6e7f0beabed5e1c845a32b4d64afd49f3307cd7d2"
+      },
+      {
+        "role": "train",
+        "source": "oasst",
+        "url": "https://huggingface.co/datasets/OpenAssistant/oasst1/resolve/fdf72ae0827c1cda404aff25b6603abec9e3399b/data/train-00000-of-00001-b42a775f407cee45.parquet",
+        "sha256": "bbfadf5ed1278ba2208c837fdcad865adf65f5df55d80abadab2745db13fcb5e"
+      },
+      {
+        "role": "facts",
+        "source": "geo",
+        "url": "https://download.geonames.org/export/dump/countryInfo.txt",
+        "sha256": "79f8f59ea01cbb40438bf1856dd6c2ff201f03f8fc72d0530b2646aaf603ef04"
+      }
+    ]
+  },
+  "one90": {
+    "parent": "broad90_chat",
+    "arms": [
+      "ce",
+      "align"
+    ],
+    "seed": 93617,
+    "steps": 320,
+    "counts": {
+      "train_groups": 320,
+      "prompts": 2560,
+      "input_tokens": 69160,
+      "assistant_tokens": 6620,
+      "held": {
+        "fresh": 256,
+        "matched": 256
+      }
+    },
+    "historical_object_sha256": {
+      "train": "7bd8a7b6449a3cfe80431f7f91d3895e50ee5eb1937e790577d61dda3cfb7ab3",
+      "encoded": "1b907dc249910cd815698c01b21bf90e61326d63c88039c8320fb47f33c79249",
+      "eval": "133a2a8724ce64f8438515f30a69535e6c261f722fedcc404d6535c451af7ef8"
+    },
+    "published_jsonl_sha256": {
+      "train.jsonl": "d69edd0d2a5c2d77f465c63b5f05df5119c2aa3c708c8ec525481fea85124a55",
+      "fresh.jsonl": "7f96b7898f3809e7d76c00aaf4c11c5b86662626dff1178d31ef9afaf6236be1",
+      "matched.jsonl": "5c61012f89b51f6c701da5b932a8328f8bdf8710e312f824ab0ca0a9c6ac8cbb",
+      "replies.jsonl": "7c585ea0f77429b8889015528117500d647b4713e3ca0d3ec460e53c3808ec45"
+    }
+  }
+}

@@ -1,0 +1,22 @@
+{
+  "dhad-90m-base.zip": {
+    "model_sha256": "f9d1df79b8653199e2ce3000aa325c5b3586db87090ea0c3c5d72a497d92730b",
+    "archive_sha256": "ede288dd6e9d79a69642fe929a50f7f3fc40ae7f54b80d11455d8079c310b02c",
+    "bytes": 143566562
+  },
+  "dhad-90m-chat.zip": {
+    "model_sha256": "6c7921bdcd604eb9ab3218196d0f27c38b2e682c6eb14436bdb159f2a286c1d5",
+    "archive_sha256": "ff01b4273368e884b9408f2e8dd938f0c002c0dc8bc687b7d903ab520bbde8b5",
+    "bytes": 143591643
+  },
+  "dhad-90m-ce.zip": {
+    "model_sha256": "b69a3d40bcee0fb4e05e05f2b2539725c38ecdf13e5a8de175318c7408332165",
+    "archive_sha256": "a12131c972bd629ba7409b45c8f04d3145dd09141961e0f1ce53d58344493cb9",
+    "bytes": 195039414
+  },
+  "dhad-90m-align.zip": {
+    "model_sha256": "5f20ed22cd643acc5f98cb46007fe2b30aa5e96a1f8c042a7e9fba3035e49121",
+    "archive_sha256": "fc87671acba440a8fd5a346943480d579f3e7feb6e8ff4833ee53c5ecaebdf31",
+    "bytes": 195040195
+  }
+}

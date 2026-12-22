@@ -1,0 +1,6 @@
+* text=auto eol=lf
+*.jsonl text eol=lf
+*.jinja text eol=lf
+*.csv text eol=lf
+*.safetensors binary
+*.zip binary

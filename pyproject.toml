@@ -1,0 +1,35 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "dhad90"
+version = "0.1.0"
+description = "Study a small Arabic decoder, reproduce its Arabic fact tests, and train a miniature model on CPU"
+readme = "README.md"
+requires-python = ">=3.10"
+license = {file = "LICENSE"}
+authors = [{name = "h9-tec"}]
+dependencies = []
+
+[project.optional-dependencies]
+lab = ["torch>=2.5,<3", "transformers>=4.57,<6", "tokenizers>=0.21,<1", "safetensors>=0.5,<1", "jinja2>=3.1,<4"]
+dev = ["pytest>=8,<10", "ruff>=0.11,<1"]
+
+[project.scripts]
+dhad90 = "dhad90.__main__:main"
+dhad90-score = "dhad90.benchmark:main"
+
+[project.urls]
+Source = "https://github.com/h9-tec/malakah"
+Issues = "https://github.com/h9-tec/malakah/issues"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]
+
+[tool.ruff]
+target-version = "py310"

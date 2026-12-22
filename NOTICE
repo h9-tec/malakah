@@ -1,0 +1,21 @@
+Dhad 90M  |  ضاد
+Copyright 2026 h9-tec
+https://github.com/h9-tec/malakah
+
+Original software and code samples are provided under the Apache License 2.0.
+See LICENSE for the full text.
+
+Original documentation, diagrams and educational examples, including the
+original Arabic scenarios and classroom corpus, are licensed under Creative
+Commons Attribution 4.0 International (CC BY 4.0).
+https://creativecommons.org/licenses/by/4.0/
+https://creativecommons.org/licenses/by/4.0/legalcode.en
+
+Suggested attribution
+Dhad 90M by h9-tec, https://github.com/h9-tec/malakah, CC BY 4.0.
+Please indicate any changes when adapting these materials.
+
+Model weights, learned tokenizer files and third-party source material are
+excluded from these grants. Source-specific notes are in docs/data.md.
+Recorded predictions are experimental evidence. No assertion of exclusive
+rights is made over model outputs, facts, individual words or names.

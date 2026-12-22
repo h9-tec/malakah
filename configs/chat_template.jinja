@@ -1,0 +1,1 @@
+{% for m in messages %}{% if m.role == 'user' %}{{ 'السؤال: ' + m.content + '\nالجواب:' }}{% elif m.role == 'assistant' %}{{ ' ' + m.content.strip() + '\n' }}{% else %}{{ raise_exception('Expected a user or assistant message') }}{% endif %}{% endfor %}

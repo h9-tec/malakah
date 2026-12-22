@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1180 276" role="img" aria-labelledby="title desc">
+  <title id="title">مَلَكَةُ الضَّادِ · Dhad 90M</title>
+  <desc id="desc">Twelve measurements during Arabic pretraining. Held-out loss declined from 3.924 at 250 million targets to 3.244 at three billion targets.</desc>
+  <defs>
+    <linearGradient id="area" x2="0" y2="1">
+      <stop stop-color="#61ccbd" stop-opacity=".27"/>
+      <stop offset="1" stop-color="#61ccbd" stop-opacity=".02"/>
+    </linearGradient>
+    <g id="star" fill="none" stroke="#e6bd73" stroke-width="1.8">
+      <path d="M-29-29H29V29H-29Z M0-41L41 0 0 41-41 0Z"/>
+      <path d="M0-29 8-8 29 0 8 8 0 29-8 8-29 0-8-8Z"/>
+      <path d="M-20-20 0-11 20-20 11 0 20 20 0 11-20 20-11 0Z"/>
+      <circle r="5" fill="#e6bd73"/>
+    </g>
+  </defs>
+  <rect width="1180" height="276" rx="16" fill="#102c32"/>
+  <rect x="12" y="12" width="1156" height="252" rx="9" stroke="#a79263" stroke-opacity=".55" fill="none"/>
+  <use href="#star" x="94" y="135"/>
+  <path d="M94 35V81 M94 189V241 M559 38V238" stroke="#a79263" stroke-opacity=".65"/>
+  <g font-family="Arial, sans-serif">
+    <text x="334" y="115" text-anchor="middle" direction="rtl" font-family="'Noto Naskh Arabic', 'Traditional Arabic', serif" font-size="76" font-weight="bold" fill="#fff3dc">مَلَكَةُ الضَّادِ</text>
+    <text x="334" y="175" text-anchor="middle" font-family="Georgia, serif" font-size="41" fill="#e6bd73">Dhad 90M</text>
+    <text x="334" y="216" text-anchor="middle" font-size="18" letter-spacing="3" fill="#cbdfdc">ARABIC FROM SCRATCH</text>
+    <text x="638" y="49" font-size="17" letter-spacing="2" fill="#cbdfdc">PRETRAINING</text>
+    <text x="1100" y="49" font-size="18" text-anchor="end" fill="#cbdfdc">Validation loss</text>
+    <path d="M638 76H1100 M638 131H1100 M638 186H1100" stroke="#a2bcb8" stroke-opacity=".24" stroke-dasharray="4 5"/>
+    <path d="M638,76 680,116.1 722,135.3 764,146.3 806,155.3 848,162.3 890,168.8 932,174.2 974,178.7 1016,182.3 1058,184.8 1100,186.2V206H638Z" fill="url(#area)"/>
+    <polyline points="638,76 680,116.1 722,135.3 764,146.3 806,155.3 848,162.3 890,168.8 932,174.2 974,178.7 1016,182.3 1058,184.8 1100,186.2" stroke="#72d6c3" stroke-width="3" fill="none"/>
+    <g fill="#72d6c3">
+      <circle cx="638" cy="76" r="5.5"/>
+      <circle cx="680" cy="116.1" r="3.6"/>
+      <circle cx="722" cy="135.3" r="3.6"/>
+      <circle cx="764" cy="146.3" r="3.6"/>
+      <circle cx="806" cy="155.3" r="3.6"/>
+      <circle cx="848" cy="162.3" r="3.6"/>
+      <circle cx="890" cy="168.8" r="3.6"/>
+      <circle cx="932" cy="174.2" r="3.6"/>
+      <circle cx="974" cy="178.7" r="3.6"/>
+      <circle cx="1016" cy="182.3" r="3.6"/>
+      <circle cx="1058" cy="184.8" r="3.6"/>
+      <circle cx="1100" cy="186.2" r="5.5"/>
+    </g>
+    <g fill="#fff3dc" font-size="21">
+      <text x="657" y="85">3.924</text>
+      <text x="1100" y="167" text-anchor="end">3.244</text>
+    </g>
+    <g fill="#cbdfdc" font-size="17">
+      <text x="638" y="234">250M</text>
+      <text x="869" y="234" text-anchor="middle">Training tokens</text>
+      <text x="1100" y="234" text-anchor="end">3B</text>
+    </g>
+  </g>
+</svg>
